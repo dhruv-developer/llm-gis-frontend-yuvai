@@ -1,10 +1,16 @@
 
 import axios from 'axios';
 
+// const api = axios.create({
+//   baseURL: 'http://56.228.25.192/api/v1',
+//   timeout: 30000000,
+// });
+
 const api = axios.create({
-  baseURL: 'http://56.228.25.192/api/v1',
+  baseURL: '/api/v1',
   timeout: 30000000,
 });
+
 
 export async function submitQuery(query: string, bbox: number[]) {
   const resp = await api.post('/query', { query, bbox });
