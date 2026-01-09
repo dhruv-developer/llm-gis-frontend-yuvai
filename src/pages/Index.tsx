@@ -108,7 +108,7 @@ const Index = () => {
           <footer className="p-6 border-t border-white/20">
             <div className="container mx-auto text-center">
               <p className="text-primary-foreground/70 text-sm">
-                © 2025 Agricultural Ministry Portal. Powered by Digital India Initiative.
+                © 2026 Agricultural Ministry Portal. Powered by Digital India Initiative.
               </p>
             </div>
           </footer>
