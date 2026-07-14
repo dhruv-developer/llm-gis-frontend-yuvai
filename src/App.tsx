@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import DashboardPage from "./pages/DashboardPage";
 import NotFound from "./pages/NotFound";
+import KeepAliveWidget from "@/components/KeepAliveWidget";
 
 const queryClient = new QueryClient();
 
@@ -17,6 +18,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <KeepAliveWidget />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />

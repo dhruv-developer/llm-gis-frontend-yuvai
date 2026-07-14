@@ -276,6 +276,20 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
         })
       );
   };
+  
+  const handleTaskComplete = (taskId: string) => {
+    setSelectedTask(taskId);
+    if (user.role === "ministry") {
+      fetchReports()
+        .then((newReports) => {
+          // Check if the current task ID is in the reports, if not temporarily add it so it can be selected in dropdown
+          setReports(newReports);
+        })
+        .catch((err) =>
+          console.error("Could not refresh reports after task generation", err)
+        );
+    }
+  };
 
   const sections = [
     { id: "chat" as const, name: "Chat Assistant", icon: MessageSquare },
@@ -288,7 +302,7 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
   const renderContent = () => {
     switch (activeSection) {
       case "chat":
-        return <ChatBot userRole={user.role} />;
+        return <ChatBot userRole={user.role} onTaskComplete={handleTaskComplete} />;
 
       case "map":
         return (

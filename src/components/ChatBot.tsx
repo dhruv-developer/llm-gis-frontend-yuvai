@@ -23,11 +23,12 @@ interface Message {
 
 interface ChatBotProps {
   userRole: 'ministry' | 'farmer';
+  onTaskComplete?: (taskId: string) => void;
 }
 
 type Stage = 'idle' | 'awaitingBox' | 'processing';
 
-export default function ChatBot({ userRole }: ChatBotProps) {
+export default function ChatBot({ userRole, onTaskComplete }: ChatBotProps) {
   const [messages, setMessages] = useState<Message[]>([{
     id: '1',
     type: 'bot',
@@ -86,6 +87,9 @@ export default function ChatBot({ userRole }: ChatBotProps) {
     try {
       const id = await submitQuery(pendingQuery, bbox);
       setTaskId(id);
+      if (onTaskComplete) {
+        onTaskComplete(id);
+      }
 
       // Poll for summary
       let summaryData: { summary?: string } = {};
