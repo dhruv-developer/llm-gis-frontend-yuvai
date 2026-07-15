@@ -31,7 +31,7 @@ export default function KeepAliveWidget() {
     return saved !== null ? saved === "true" : true;
   });
   const [pingUrl, setPingUrl] = useState(() => {
-    return localStorage.getItem("keep_alive_url") || "http://localhost:8000/health";
+    return localStorage.getItem("keep_alive_url") || "https://llm-gis-backend.onrender.com/health";
   });
   const [intervalSec, setIntervalSec] = useState(() => {
     const saved = localStorage.getItem("keep_alive_interval");
